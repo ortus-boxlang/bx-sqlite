@@ -270,6 +270,22 @@ function testProductQuery() {
 }
 ```
 
+## MatchBox
+
+MatchBox, the BoxLang native runtime, has a built-in SQLite driver. You do not install this module there: a datasource with `driver: "sqlite"` just works.
+
+It reads the `database` setting like this module does: it is required (`The database property is required for the SQLite JDBC Driver`), `:memory:` is a private in-memory database, `memory:name` is a named in-memory database shared by every connection, and backslashes in a file path become forward slashes. `custom` JDBC URL parameters are ignored, because MatchBox has no JDBC.
+
+```javascript
+// Application.bx, the same on BoxLang and MatchBox
+this.datasources[ "myDB" ] = {
+    "driver"  : "sqlite",
+    "database": "memory:myDB"
+};
+```
+
+See the [MatchBox documentation](https://matchbox.ortusbooks.com) for `matchbox.toml` datasources and the BoxLang compatible cache (`JDBCStore`) that can use one.
+
 ## Development
 
 ### Prerequisites
